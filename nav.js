@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function() {
             ['chatbot', '多模態 AI 機器人'],
         ]},
         { name: '自然語言處理 (NLP)', icon: 'fa-language', color: 'blue', width: 'w-56', items: [
-            ['nursing', '護理紀錄補全系統'],
+            ['nursing', '護理紀錄補齊系統'],
             ['ticketing', '威秀訂票系統'],
         ]},
         { name: '數據工程與自動化', icon: 'fa-database', color: 'emerald', width: 'w-60', items: [

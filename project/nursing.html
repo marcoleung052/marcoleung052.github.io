@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>護理紀錄補全系統 | 畢業專題 | 梁釗豪 Chiu-Ho Leung</title>
+    <title>護理紀錄補齊系統 | 畢業專題 | 梁釗豪 Chiu-Ho Leung</title>
     <link rel="canonical" href="https://www.youtube.com/embed/3ro_oCn38A4?si=tGhIO8BwGdx3xG6V">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -31,13 +31,15 @@
                 <span class="bg-blue-600 text-white text-[10px] px-3 py-1 rounded-full font-black tracking-widest uppercase">Graduation Project</span>
                 <span class="text-slate-400 text-sm font-mono">2025.05 - Present</span>
             </div>
-            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">AI 護理紀錄補全系統<br><span class="text-blue-600 italic"> Nursing Record Completion</span></h1>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">AI 護理紀錄補齊系統<br><span class="text-blue-600 italic"> Nursing Record Completion</span></h1>
             
             <div class="flex flex-wrap gap-2 mb-10">
-                <span class="tech-tag">LLM</span>
+                <span class="tech-tag">Llama-3.1-8B</span>
                 <span class="tech-tag">Agent</span>
                 <span class="tech-tag">Skills</span>
-                <span class="tech-tag">量化</span>
+                <span class="tech-tag">RAG</span>
+                <span class="tech-tag">QLoRA / DPO</span>
+                <span class="tech-tag">4-bit 量化</span>
                 <span class="tech-tag">FastAPI</span>
                 <span class="tech-tag">Vanilla JS</span>
                 <span class="tech-tag">SQLite (Edge)</span>
@@ -77,7 +79,7 @@
                     <i class="fas fa-exclamation-circle text-red-500"></i> 產業痛點
                 </h3>
                 <p class="text-sm text-slate-600 leading-loose">
-                    臺灣護理人力短缺，紀錄佔工時 24.3%。單筆紀錄平均耗時 26.3 分鐘，繁瑣的 FDART 規範易導致職業倦怠，且多數機構無力負擔高昂雲端 AI 成本。
+                    臺灣護理人力短缺，文書作業佔護理人員工時 32.6%，單筆紀錄平均耗時 26.3 分鐘；繁瑣的 FDART 規範易導致職業倦怠。病歷基於隱私不得上傳雲端，基層院所也缺乏高階算力，使商用雲端 AI 難以導入。
                 </p>
             </div>
             <div class="bg-blue-50/50 p-10 rounded-[2rem] border border-blue-100">
@@ -85,7 +87,7 @@
                     <i class="fas fa-check-circle text-blue-500"></i> 核心效益
                 </h3>
                 <p class="text-sm text-slate-600 leading-loose text-left">
-                    紀錄撰寫時間縮減至 12 分鐘內。模型量化至 4.9GB，讓中小型醫院僅需萬元級普通設備即可導入資安合規的本地 AI。
+                    補齊單筆紀錄由手動約 4 分鐘縮短至約 22 秒，護理師實測可用率達 65.4%。模型量化至 4.9GB，讓中小型醫院僅需萬元級普通設備即可導入 100% 離線、資安合規的本地 AI。
                 </p>
             </div>
         </section>
@@ -203,6 +205,132 @@
         </section>
 
         <section class="mb-32">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl font-black text-slate-800">模型訓練與量化</h2>
+                <div class="h-px bg-slate-100 flex-grow"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-11 h-11 bg-slate-900 text-white rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-database text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg text-left">臨床資料工程</h4>
+                    </div>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        以長庚醫院燙傷科 <span class="font-bold text-slate-700">507,075 筆</span>去識別化病歷為訓練語料，依 8:1:1 切分訓練／驗證／測試集，並檢查訓練與測試重疊率（4.30%），避免評估結果被記憶效應灌水。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-11 h-11 bg-blue-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-sliders-h text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg text-left">選型與 QLoRA 微調</h4>
+                    </div>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        比較五款開源模型後選用 Llama-3.1-8B，經 QLoRA 監督式微調後 BERTScore 由 0.505 提升至 <span class="font-bold text-blue-700">0.885</span>，大幅貼近院內 FDART 書寫慣例與中英夾雜的醫學縮寫。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-11 h-11 bg-purple-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-balance-scale text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg text-left">DPO 偏好對齊與復盤</h4>
+                    </div>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        以約 <span class="font-bold text-slate-700">2.5 萬筆</span>「正確 vs. 錯誤」配對進行 DPO。第一版指標不升反降，追查後發現負樣本過於單一，改為分階段清理並請護理師複核後指標回到正軌 — 這段失敗復盤是整個專題最關鍵的轉折。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-11 h-11 bg-orange-500 text-white rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-bolt text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg text-left">量化與邊緣推論</h4>
+                    </div>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        4-bit 混合精度使模型體積下降 <span class="font-bold text-orange-600">69%</span>，量化後 BERTScore 僅降 0.7%；於 RTX 5070 本地推論達 <span class="font-bold text-orange-600">159 TPS</span>，RAG 生成時間由 2.01 秒壓到 0.42 秒。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-32">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl font-black text-slate-800">成效驗證</h2>
+                <div class="h-px bg-slate-100 flex-grow"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2 text-left">
+                        <i class="fas fa-layer-group text-slate-400 text-sm"></i> 六層 Mix Match 臨床比對
+                    </h4>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        BLEU 與 BERTScore 無法辨識「左手／右手」這類致命錯誤，因此自行設計六層比對機制，廣義正確率 65.5%；將 RAG 參考紀錄由 1 筆增至 10 筆後，錯誤率由 61.2% 降至 <span class="font-bold text-slate-700">44.6%</span>。
+                    </p>
+                </div>
+                <div class="bg-blue-50/50 p-8 rounded-[2rem] border border-blue-100">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2 text-left">
+                        <i class="fas fa-shield-alt text-blue-500 text-sm"></i> 無參考答案自動評分
+                    </h4>
+                    <p class="text-[13px] text-slate-500 leading-loose text-left">
+                        每筆建議即時給 0–100 分把關，抓錯 <span class="font-bold text-blue-700">AUC 0.85</span>：80 分以上實際正確率達 90%，40 分以下僅 26%，低分時主動提醒護理師謹慎確認，而非默默送出。
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 text-left">護理師人工評估（91 題有效樣本）</h3>
+            <div class="overflow-x-auto rounded-[2rem] border border-slate-100 shadow-sm">
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800">模型（量化後）</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800 text-center">BERTScore</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800 text-center">ROUGE-L</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800 text-center">實務正確率</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest text-center">護理師可用率</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-[13px] leading-relaxed">
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">SFT</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">0.855</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">0.646</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">55.7%</td>
+                            <td class="p-5 text-slate-500 text-center">22.5%</td>
+                        </tr>
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">DPO×3 ＋ SFT</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">0.861</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">0.662</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">58.6%</td>
+                            <td class="p-5 text-slate-500 text-center">36.3%</td>
+                        </tr>
+                        <tr class="bg-blue-50/30">
+                            <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50">本系統</td>
+                            <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">0.879</td>
+                            <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">0.704</td>
+                            <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">64.4%</td>
+                            <td class="p-5 font-bold text-blue-700 text-center">65.4%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-400 mt-4 leading-relaxed text-left">
+                評估方式：自測試集挑出文字不同但語意接近（BERTScore &gt; 0.85）的題目，隨機抽 100 題交由護理師評估可用性，排除 9 題無法生成者後共 91 題。後續將擴大至 735 筆盲測並加入五維度李克特問卷。
+            </p>
+        </section>
+
+        <section class="mb-32">
             <div class="flex items-center gap-4 mb-10">
                 <h2 class="text-2xl font-black text-slate-800">產業競爭力分析</h2>
                 <div class="h-px bg-slate-100 flex-grow"></div>
@@ -258,16 +386,42 @@
                 <i class="fas fa-medal text-yellow-400 text-2xl"></i>
                 <h2 class="text-2xl font-black">獲得獎項與肯定</h2>
             </div>
-            <div class="grid md:grid-cols-2 gap-8 text-left">
-                <div class="border-l-2 border-slate-700 pl-6">
-                    <h4 class="text-blue-400 font-bold mb-2 uppercase text-xs tracking-widest">Selected Project</h4>
-                    <p class="text-lg font-bold mb-1">宏碁大專生專題補助計劃</p>
+            <p class="text-slate-400 text-sm mb-10 text-left">本專題累計獲 5 項全國競賽獎項、宏碁智醫專題研究補助，以及校內聯合畢業專題展第二名。</p>
+            <div class="grid md:grid-cols-2 gap-x-10 gap-y-8 text-left">
+                <div class="border-l-2 border-violet-500 pl-6">
+                    <h4 class="text-violet-400 font-bold mb-2 uppercase text-xs tracking-widest">Grand Prize</h4>
+                    <p class="text-lg font-bold mb-1">2026 全國健康科技創新創意競賽</p>
+                    <p class="text-slate-400 text-sm">特優獎（最高榮譽）</p>
+                </div>
+                <div class="border-l-2 border-emerald-500 pl-6">
+                    <h4 class="text-emerald-400 font-bold mb-2 uppercase text-xs tracking-widest">Best Innovation</h4>
+                    <p class="text-lg font-bold mb-1">2026 全國大專院校產學創新實作競賽</p>
+                    <p class="text-slate-400 text-sm">人工智慧及其應用組 最佳創新獎</p>
+                </div>
+                <div class="border-l-2 border-indigo-500 pl-6">
+                    <h4 class="text-indigo-400 font-bold mb-2 uppercase text-xs tracking-widest">Excellence</h4>
+                    <p class="text-lg font-bold mb-1">2026 第 9 屆致青春·創未來全國選拔大賽</p>
+                    <p class="text-slate-400 text-sm">科技應用組 優等獎</p>
+                </div>
+                <div class="border-l-2 border-rose-500 pl-6">
+                    <h4 class="text-rose-400 font-bold mb-2 uppercase text-xs tracking-widest">Popularity</h4>
+                    <p class="text-lg font-bold mb-1">2026 第 31 屆大專校院資訊應用服務創新競賽</p>
+                    <p class="text-slate-400 text-sm">最佳人氣獎</p>
+                </div>
+                <div class="border-l-2 border-amber-500 pl-6">
+                    <h4 class="text-amber-400 font-bold mb-2 uppercase text-xs tracking-widest">Honorable Mention</h4>
+                    <p class="text-lg font-bold mb-1">2026 經濟部智慧創新大賞</p>
+                    <p class="text-slate-400 text-sm">學生組 AI 應用類 佳作</p>
+                </div>
+                <div class="border-l-2 border-blue-500 pl-6">
+                    <h4 class="text-blue-400 font-bold mb-2 uppercase text-xs tracking-widest">Research Grant</h4>
+                    <p class="text-lg font-bold mb-1">宏碁智醫大專生專題研究補助計畫</p>
                     <p class="text-slate-400 text-sm">獲專案研發經費支持，肯定系統之產業價值。</p>
                 </div>
-                <div class="border-l-2 border-slate-700 pl-6">
-                    <h4 class="text-blue-400 font-bold mb-2 uppercase text-xs tracking-widest">Competition Won</h4>
-                    <p class="text-lg font-bold mb-1">2026 經濟部智慧創新大賞</p>
-                    <p class="text-slate-400 text-sm">獲選 佳作</p>
+                <div class="border-l-2 border-teal-500 pl-6">
+                    <h4 class="text-teal-400 font-bold mb-2 uppercase text-xs tracking-widest">Campus Showcase</h4>
+                    <p class="text-lg font-bold mb-1">115 學年度 長庚大學聯合畢業專題展</p>
+                    <p class="text-slate-400 text-sm">資工系暨人工智慧學系 第二名</p>
                 </div>
             </div>
         </section>

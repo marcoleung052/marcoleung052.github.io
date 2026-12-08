@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>語音助理 JARVIS | 自我學習實作 | 梁釗豪 Chiu-Ho Leung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../nav.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background-color: #ffffff; scroll-behavior: smooth; }
+        .tech-tag { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #475569; }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed text-left">
+
+    <main class="max-w-5xl mx-auto px-6 py-24">
+
+        <header class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-violet-600 text-white text-[10px] px-3 py-1 rounded-full font-black tracking-widest uppercase">Self-Initiated Project</span>
+                <span class="text-slate-400 text-sm font-mono">碩士研究前導</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">跨裝置本地語音助理 JARVIS<br>
+                <span class="text-violet-600 italic">On-Device Multilingual Voice Assistant</span></h1>
+
+            <div class="flex flex-wrap gap-2 mb-10">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Android</span>
+                <span class="tech-tag">SenseVoice</span>
+                <span class="tech-tag">聲紋驗證</span>
+                <span class="tech-tag">Embedding Routing</span>
+                <span class="tech-tag">Qwen3-VL</span>
+                <span class="tech-tag">Edge Inference</span>
+            </div>
+
+            <p class="text-slate-600 leading-loose max-w-3xl">
+                橫跨手機、平板、手錶與電腦的離線語音助理，預設完全不連雲：喚醒、聲紋、語音辨識與看螢幕問答全部在裝置端完成，錄音與截圖不離開本機。核心是「<span class="font-bold text-slate-800">embedding 高信心直接執行、低信心才交給 LLM</span>」的分層語意路由 — 讓 69% 的指令根本不必呼叫 LLM，也因此把常用指令的延遲從十幾秒壓到不到一秒。這套做法同時是我碩士研究「以精簡推論取代多輪 LLM 呼叫」的小規模驗證。
+            </p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8 mb-20">
+            <div class="bg-slate-50 p-8 md:p-12 rounded-[2.5rem] border border-slate-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                    <i class="fas fa-exclamation-circle text-rose-500"></i> 問題
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed">
+                    市售語音助理把每一句話都送上雲端，既有隱私疑慮，延遲也難以預期；若全改由本地 LLM 處理，平板這類裝置又慢到無法使用 — 實測常用指令要等 13–43 秒。
+                </p>
+            </div>
+            <div class="bg-violet-50/50 p-8 md:p-12 rounded-[2.5rem] border border-violet-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-violet-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3 text-left">
+                    <i class="fas fa-check-circle text-violet-500"></i> 解法
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed text-left">
+                    以 embedding 先做語意比對，信心足夠就直接執行、不驚動 LLM；只有少數模糊語句才交給模型。意圖準確率 94.3%，平板常用指令延遲降到 0.4–0.6 秒。
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-32">
+            <div class="flex items-center gap-6 mb-16">
+                <h2 class="text-3xl font-black text-slate-800 shrink-0">處理流程</h2>
+                <div class="h-px bg-slate-200 flex-grow"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-violet-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-violet-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-microphone-lines text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">喚醒與聲紋</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        以「Hey JARVIS」喚醒後先做聲紋驗證，確認是本人才往下走。真實底噪的長串流測試中 20 次喚醒成功 18 次，誤觸發 0 次。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-language text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">粵／國／英語辨識</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        整合 SenseVoice 於裝置端辨識粵語、國語與英語。words.hk 150 句真人粵語測試字錯率 7.9%，每句約 0.1–0.2 秒。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-emerald-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-sitemap text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">分層路由與多裝置仲裁</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        embedding 高信心直接執行、低信心才交給 LLM；同一句話被多台裝置聽到時由仲裁機制決定誰回應，避免手機與平板同時作答。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-32">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="text-2xl font-black text-slate-800">評估結果</h2>
+                <div class="h-px bg-slate-100 flex-grow"></div>
+            </div>
+
+            <div class="overflow-x-auto rounded-[2rem] border border-slate-100 shadow-sm">
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800">評估項目</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest">結果</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-[13px] leading-relaxed">
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">意圖理解（370 句未見過的說法、37 個操作）</td>
+                            <td class="p-5 text-slate-500">僅 embedding 90.8% → embedding ＋ LLM <span class="font-bold text-violet-700">94.3%</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">高信心比例／高信心內準確率</td>
+                            <td class="p-5 text-slate-500"><span class="font-bold text-violet-700">69%</span>／97.2%（多數指令不需呼叫 LLM）</td>
+                        </tr>
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">粵語真人語音辨識（words.hk 150 句）</td>
+                            <td class="p-5 text-slate-500">字錯率 7.9%，每句約 0.1–0.2 秒</td>
+                        </tr>
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">喚醒詞（真實底噪長串流）</td>
+                            <td class="p-5 text-slate-500">20 次喚醒 18 次、誤觸發 0 次</td>
+                        </tr>
+                        <tr class="border-b border-slate-50">
+                            <td class="p-5 font-bold text-slate-700 bg-slate-50/50 border-r border-slate-100">看螢幕問答（Qwen3-VL）</td>
+                            <td class="p-5 text-slate-500">10／10 正確，每題約 1–2 秒</td>
+                        </tr>
+                        <tr class="bg-violet-50/30">
+                            <td class="p-5 font-bold text-violet-700 border-r border-violet-100/50">平板真機常用指令延遲</td>
+                            <td class="p-5 font-bold text-violet-700">13–43 秒 → <span class="text-lg">0.4–0.6 秒</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-400 mt-4 leading-relaxed text-left">
+                工程品質：Kotlin 118 項與 Python 104 項自動化測試全數通過。
+            </p>
+        </section>
+
+        <section class="mb-24 text-center">
+            <div class="inline-flex gap-4">
+                <a href="https://github.com/marcoleung052" target="_blank" class="border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition flex items-center gap-3">
+                    <i class="fab fa-github"></i> GitHub Code
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

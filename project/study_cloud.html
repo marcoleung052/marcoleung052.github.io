@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學習資源智慧檢索雲端 | 自我學習實作 | 梁釗豪 Chiu-Ho Leung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../nav.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background-color: #ffffff; scroll-behavior: smooth; }
+        .tech-tag { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #475569; }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed text-left">
+
+    <main class="max-w-5xl mx-auto px-6 py-24">
+
+        <header class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-cyan-600 text-white text-[10px] px-3 py-1 rounded-full font-black tracking-widest uppercase">Self-Initiated Project</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">學習資源智慧檢索雲端<br>
+                <span class="text-cyan-600 italic">Browser-Side Study Material Retrieval</span></h1>
+
+            <div class="flex flex-wrap gap-2 mb-10">
+                <span class="tech-tag">OCR</span>
+                <span class="tech-tag">語意向量檢索</span>
+                <span class="tech-tag">Hybrid Retrieval</span>
+                <span class="tech-tag">瀏覽器端運算</span>
+                <span class="tech-tag">MCP</span>
+            </div>
+
+            <p class="text-slate-600 leading-loose max-w-3xl">
+                把歷年講義、筆記與考古題變成可以用語意搜尋的雲端資料庫。關鍵決定是<span class="font-bold text-slate-800">把 OCR 與語意向量運算放到瀏覽器端</span> — 伺服器因此完全不需要 GPU，個人也養得起這套服務。檢索改用混合策略後，<span class="font-bold text-slate-800">nDCG@10 由 34 提升至 86</span>，並開放 MCP 介面讓 AI 工具能直接查詢這批資料。
+            </p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8 mb-20">
+            <div class="bg-slate-50 p-8 md:p-12 rounded-[2.5rem] border border-slate-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                    <i class="fas fa-exclamation-circle text-rose-500"></i> 問題
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed">
+                    掃描講義多半是圖片，關鍵字搜不到內容；而要在伺服器上跑 OCR 與向量模型就得租 GPU，對個人專案來說成本不成比例。
+                </p>
+            </div>
+            <div class="bg-cyan-50/50 p-8 md:p-12 rounded-[2.5rem] border border-cyan-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-cyan-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3 text-left">
+                    <i class="fas fa-check-circle text-cyan-500"></i> 解法
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed text-left">
+                    運算搬到使用者的瀏覽器執行，伺服器只負責存放與查詢 — 零 GPU 成本；檢索端以混合策略補足純向量的不足，nDCG@10 從 34 拉到 86。
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-32">
+            <div class="flex items-center gap-6 mb-16">
+                <h2 class="text-3xl font-black text-slate-800 shrink-0">技術設計</h2>
+                <div class="h-px bg-slate-200 flex-grow"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-cyan-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-cyan-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-file-image text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">前端 OCR 與向量化</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        OCR 文字辨識與語意向量皆在瀏覽器端完成，檔案不必先上傳就能建立索引，伺服器端也省去 GPU 需求。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-magnifying-glass text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">混合檢索</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        結合關鍵字與語意向量兩路結果再做排序，兼顧精確詞彙（公式符號、專有名詞）與語意相近的敘述，nDCG@10 由 34 提升至 86。
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
+                    <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-emerald-200 group-hover:-translate-y-1 transition-transform">
+                        <i class="fas fa-plug text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">MCP 介面</h4>
+                    <p class="text-[14px] text-slate-500 leading-relaxed text-left">
+                        以 MCP（Model Context Protocol）開放查詢能力，讓 AI 助理能把這批個人學習資源當成工具直接檢索，而不必反覆複製貼上。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-24 text-center">
+            <div class="inline-flex gap-4">
+                <a href="https://github.com/marcoleung052" target="_blank" class="border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition flex items-center gap-3">
+                    <i class="fab fa-github"></i> GitHub Code
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

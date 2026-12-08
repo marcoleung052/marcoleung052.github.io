@@ -22,6 +22,11 @@ document.addEventListener("DOMContentLoaded", function() {
             ['mpi', '平行化巨量向量檢索'],
             ['ledger', '分散式共享帳本'],
         ]},
+        { name: '自我學習實作', icon: 'fa-laptop-code', color: 'violet', width: 'w-60', items: [
+            ['jarvis', '語音助理 JARVIS'],
+            ['study_cloud', '學習資源智慧檢索雲端'],
+            ['nas', '家庭私有雲 NAS'],
+        ]},
     ];
     const experienceLinks = [
         ['cadre', '班級幹部'],

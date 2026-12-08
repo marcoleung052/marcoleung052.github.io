@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭私有雲 NAS | 自我學習實作 | 梁釗豪 Chiu-Ho Leung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../nav.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background-color: #ffffff; scroll-behavior: smooth; }
+        .tech-tag { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #475569; }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed text-left">
+
+    <main class="max-w-5xl mx-auto px-6 py-24">
+
+        <header class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-slate-700 text-white text-[10px] px-3 py-1 rounded-full font-black tracking-widest uppercase">Self-Initiated Project</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">家庭私有雲 NAS<br>
+                <span class="text-slate-500 italic">Self-Hosted Home Cloud</span></h1>
+
+            <div class="flex flex-wrap gap-2 mb-10">
+                <span class="tech-tag">Raspberry Pi 400</span>
+                <span class="tech-tag">Linux</span>
+                <span class="tech-tag">SFTP</span>
+                <span class="tech-tag">帳號隔離</span>
+                <span class="tech-tag">Tailscale VPN</span>
+            </div>
+
+            <p class="text-slate-600 leading-loose max-w-3xl">
+                以一台 Raspberry Pi 400 搭建家中共用的私有雲端空間，取代把全家檔案放在第三方雲端的做法。重點不在容量，而在<span class="font-bold text-slate-800">權限邊界與安全的遠端存取</span>：每位家人一組獨立的 SFTP 帳號、彼此看不到對方的目錄，對外則不開任何連接埠，全部走 Tailscale 建立的私有網路進出。
+            </p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8 mb-20">
+            <div class="bg-slate-50 p-8 md:p-12 rounded-[2.5rem] border border-slate-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                    <i class="fas fa-user-lock text-slate-500"></i> SFTP 帳號隔離
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed">
+                    為每位使用者建立獨立帳號並限制在各自的家目錄，共用空間另外以群組權限管理，避免「一人一台機器、全家共用一組密碼」造成的誤刪與隱私問題。
+                </p>
+            </div>
+            <div class="bg-slate-50 p-8 md:p-12 rounded-[2.5rem] border border-slate-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+                <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3 text-left">
+                    <i class="fas fa-shield-halved text-slate-500"></i> Tailscale 遠端存取
+                </h3>
+                <p class="text-[15px] text-slate-600 leading-relaxed text-left">
+                    不在路由器上做連接埠轉發、也不把服務直接暴露在公網；改以 Tailscale 組成私有網路，在外面的裝置登入後即可如同在家中區網一樣存取檔案。
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-24 text-center">
+            <div class="inline-flex gap-4">
+                <a href="https://github.com/marcoleung052" target="_blank" class="border border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition flex items-center gap-3">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

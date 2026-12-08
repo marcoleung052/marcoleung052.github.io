@@ -29,8 +29,8 @@
                 <span class="tech-tag">Kotlin</span>
                 <span class="tech-tag">Android</span>
                 <span class="tech-tag">SenseVoice</span>
-                <span class="tech-tag">聲紋驗證</span>
-                <span class="tech-tag">Embedding Routing</span>
+                <span class="tech-tag">CAM++ 聲紋驗證</span>
+                <span class="tech-tag">Qwen3-Embedding</span>
                 <span class="tech-tag">Qwen3-VL</span>
                 <span class="tech-tag">Edge Inference</span>
             </div>
@@ -39,6 +39,41 @@
                 橫跨手機、平板、手錶與電腦的離線語音助理，預設完全不連雲：喚醒、聲紋、語音辨識與看螢幕問答全部在裝置端完成，錄音與截圖不離開本機。核心是「<span class="font-bold text-slate-800">embedding 高信心直接執行、低信心才交給 LLM</span>」的分層語意路由 — 讓 69% 的指令根本不必呼叫 LLM，也因此把常用指令的延遲從十幾秒壓到不到一秒。這套做法同時是我碩士研究「以精簡推論取代多輪 LLM 呼叫」的小規模驗證。
             </p>
         </header>
+
+        <section class="mb-24">
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-gradient-to-r from-violet-500 to-indigo-600 rounded-[3rem] blur opacity-10 group-hover:opacity-20 transition duration-1000"></div>
+                <div class="relative bg-slate-900 rounded-[2.5rem] p-2 shadow-2xl overflow-hidden border-4 border-slate-800">
+                    <div class="flex gap-1.5 px-6 py-4 bg-slate-800/50">
+                        <div class="w-3 h-3 rounded-full bg-red-500/20"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/20"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/20"></div>
+                        <div class="ml-4 text-[10px] font-mono text-slate-500 uppercase tracking-widest">On-Device Demo</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 p-2 bg-slate-800">
+                        <div class="rounded-2xl overflow-hidden bg-slate-900">
+                            <img src="../images/pro-jarvis-demo1.jpg" alt="以「Hey JARVIS」喚醒並以粵語提問" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden bg-slate-900">
+                            <img src="../images/pro-jarvis-demo2.jpg" alt="手機上的 JARVIS 介面" class="w-full h-56 object-cover" loading="lazy" decoding="async">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden bg-slate-900 flex items-center justify-center">
+                            <img src="../images/pro-jarvis-reply.jpg" alt="JARVIS 以粵語回覆氣溫與降雨機率" class="h-56 w-auto object-contain" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex flex-col md:flex-row md:justify-between md:items-center gap-2 px-4">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-violet-500"></span>
+                        </span>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Fully Offline · No Cloud Round-Trip</span>
+                    </div>
+                    <p class="text-xs text-slate-400 italic text-left md:text-right">左：以「Hey JARVIS」喚醒並以粵語問「現在幾度？」｜中：手機上的 JARVIS 介面<br class="hidden md:block">右：以粵語回覆「而家 20 度，今日 19 至 24 度，落雨機會 90%」</p>
+                </div>
+            </div>
+        </section>
 
         <section class="grid md:grid-cols-2 gap-8 mb-20">
             <div class="bg-slate-50 p-8 md:p-12 rounded-[2.5rem] border border-slate-100 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
@@ -65,6 +100,13 @@
                 <div class="h-px bg-slate-200 flex-grow"></div>
             </div>
 
+            <div class="bg-white border border-slate-100 rounded-[2.5rem] p-6 md:p-10 shadow-sm mb-10">
+                <img src="../images/pro-jarvis-flow.png" alt="JARVIS 處理流程：喚醒 → CAM++ 聲紋驗證 → SenseVoice 語音辨識 → Qwen3-Embedding 語意路由 → 直接執行或交給 LLM → 跨裝置執行" class="w-full h-auto" loading="lazy" decoding="async">
+                <p class="text-xs text-slate-400 mt-6 leading-relaxed text-center">
+                    喚醒（語音／手錶拍三下）→ CAM++ 聲紋驗證 → SenseVoice 粵國英辨識 → Qwen3-Embedding 語意路由：高信心（69%）直接執行、約 0.1 秒完成；中低信心才交由 LLM（電腦 8B／手機本地）判斷，最後跨手機・平板・手錶・電腦執行。
+                </p>
+            </div>
+
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="bg-white border border-slate-100 rounded-[2.5rem] p-10 shadow-sm hover:shadow-xl transition-all flex flex-col group">
                     <div class="w-14 h-14 bg-violet-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-violet-200 group-hover:-translate-y-1 transition-transform">
@@ -72,7 +114,7 @@
                     </div>
                     <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">喚醒與聲紋</h4>
                     <p class="text-[14px] text-slate-500 leading-relaxed text-left">
-                        以「Hey JARVIS」喚醒後先做聲紋驗證，確認是本人才往下走。真實底噪的長串流測試中 20 次喚醒成功 18 次，誤觸發 0 次。
+                        可用語音「Hey JARVIS」或手錶拍三下喚醒，接著以 CAM++ 做聲紋驗證，確認是本人才往下走。真實底噪的長串流測試中 20 次喚醒成功 18 次，誤觸發 0 次。
                     </p>
                 </div>
 
@@ -92,7 +134,7 @@
                     </div>
                     <h4 class="font-bold text-slate-800 text-xl mb-4 text-left">分層路由與多裝置仲裁</h4>
                     <p class="text-[14px] text-slate-500 leading-relaxed text-left">
-                        embedding 高信心直接執行、低信心才交給 LLM；同一句話被多台裝置聽到時由仲裁機制決定誰回應，避免手機與平板同時作答。
+                        Qwen3-Embedding 判定高信心就直接執行（約 0.1 秒），中低信心才交給 LLM；同一句話被多台裝置聽到時由仲裁機制決定誰回應，避免手機與平板同時作答。
                     </p>
                 </div>
             </div>
@@ -102,6 +144,10 @@
             <div class="flex items-center gap-4 mb-10">
                 <h2 class="text-2xl font-black text-slate-800">評估結果</h2>
                 <div class="h-px bg-slate-100 flex-grow"></div>
+            </div>
+
+            <div class="bg-white border border-slate-100 rounded-[2.5rem] p-6 md:p-10 shadow-sm mb-10">
+                <img src="../images/pro-jarvis-latency.png" alt="平板真機常用指令延遲：優化前（每次交給 LLM）13–43 秒，優化後（分層語意路由）0.4–0.6 秒" class="w-full h-auto" loading="lazy" decoding="async">
             </div>
 
             <div class="overflow-x-auto rounded-[2rem] border border-slate-100 shadow-sm">

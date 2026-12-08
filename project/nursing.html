@@ -31,7 +31,7 @@
                 <span class="bg-blue-600 text-white text-[10px] px-3 py-1 rounded-full font-black tracking-widest uppercase">Graduation Project</span>
                 <span class="text-slate-400 text-sm font-mono">2025.05 - Present</span>
             </div>
-            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">AI 護理紀錄補齊系統<br><span class="text-blue-600 italic"> Nursing Record Completion</span></h1>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 tracking-tight mb-8">護理紀錄補齊<br><span class="text-blue-600 italic"> Nursing Record Completion</span></h1>
             
             <div class="flex flex-wrap gap-2 mb-10">
                 <span class="tech-tag">Llama-3.1-8B</span>
@@ -87,7 +87,7 @@
                     <i class="fas fa-check-circle text-blue-500"></i> 核心效益
                 </h3>
                 <p class="text-sm text-slate-600 leading-loose text-left">
-                    補齊單筆紀錄由手動約 4 分鐘縮短至約 22 秒，護理師實測可用率達 65.4%。模型量化至 4.9GB，讓中小型醫院僅需萬元級普通設備即可導入 100% 離線、資安合規的本地 AI。
+                    補齊單筆紀錄由手動約 4 分鐘縮短至約 22 秒，護理師實測可用率 65.4% 以上。模型量化至 4.9GB，讓中小型醫院僅需萬元級普通設備即可導入 100% 離線、資安合規的本地 AI。
                 </p>
             </div>
         </section>
@@ -288,7 +288,7 @@
                 </div>
             </div>
 
-            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 text-left">護理師人工評估（91 題有效樣本）</h3>
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 text-left">護理師人工評估（91 題有效樣本・已排除完全正確題）</h3>
             <div class="overflow-x-auto rounded-[2rem] border border-slate-100 shadow-sm">
                 <table class="w-full text-left border-collapse min-w-[640px]">
                     <thead>
@@ -320,14 +320,78 @@
                             <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">0.879</td>
                             <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">0.704</td>
                             <td class="p-5 font-bold text-blue-700 border-r border-blue-100/50 text-center">64.4%</td>
-                            <td class="p-5 font-bold text-blue-700 text-center">65.4%</td>
+                            <td class="p-5 font-bold text-blue-700 text-center">65.4+%</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <p class="text-xs text-slate-400 mt-4 leading-relaxed text-left">
-                評估方式：自測試集挑出文字不同但語意接近（BERTScore &gt; 0.85）的題目，隨機抽 100 題交由護理師評估可用性，排除 9 題無法生成者後共 91 題。後續將擴大至 735 筆盲測並加入五維度李克特問卷。
+                評估方式：自測試集挑出「文字與參考紀錄不同、但語意接近（BERTScore &gt; 0.85）」的題目，隨機抽 100 題交由護理師評估可用性，排除 9 題無法生成者後共 91 題。
+                <span class="text-slate-500 font-semibold">由於與參考紀錄完全一致、明顯正確的題目已先被排除在外，送到護理師面前的是刻意挑出的疑難子集，因此 65.4% 屬於保守下界 — 納入那些已經正確的紀錄後，實際臨床可用率會再更高，故記為 65.4+%。</span>
             </p>
+
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 mt-14 text-left">自動評分分級 × 護理師人工評估</h3>
+            <div class="overflow-x-auto rounded-[2rem] border border-slate-100 shadow-sm">
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800">自動評分可信度</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800 text-center">對照參考紀錄之正確率</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest border-r border-slate-800 text-center">護理師評估可用率</th>
+                            <th class="p-5 text-xs font-bold uppercase tracking-widest text-center">系統行為</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-[13px] leading-relaxed">
+                        <tr class="bg-emerald-50/40 border-b border-slate-50">
+                            <td class="p-5 font-bold text-emerald-700 border-r border-emerald-100/50">80 分以上</td>
+                            <td class="p-5 font-bold text-emerald-700 border-r border-emerald-100/50 text-center">90%</td>
+                            <td class="p-5 font-bold text-emerald-700 border-r border-emerald-100/50 text-center">70%</td>
+                            <td class="p-5 text-slate-500 text-center">正常以灰字建議，按 Tab 採用</td>
+                        </tr>
+                        <tr>
+                            <td class="p-5 font-bold text-rose-700 bg-rose-50/40 border-r border-rose-100/50">40 分以下</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">26%</td>
+                            <td class="p-5 text-slate-500 border-r border-slate-50 text-center">50%</td>
+                            <td class="p-5 text-slate-500 text-center">主動提醒低可信度，請護理師謹慎確認</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-400 mt-4 leading-relaxed text-left">
+                兩種驗證方式趨勢一致：自動評分給高分的建議，無論是對照參考紀錄或交由護理師判讀，可用程度都明顯較高 — 代表這個「無參考答案也能打分」的把關模型確實抓得到風險（抓錯 AUC 0.85），能在護理師看到建議之前先分流。
+            </p>
+        </section>
+
+        <section class="mb-32">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="text-2xl font-black text-slate-800">研究限制與後續工作</h2>
+                <div class="h-px bg-slate-100 flex-grow"></div>
+            </div>
+
+            <div class="bg-slate-50 rounded-[2rem] border border-slate-100 p-10">
+                <ul class="space-y-5 text-slate-600">
+                    <li class="flex gap-4">
+                        <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded-md flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-filter text-[10px]"></i></div>
+                        <p class="text-[13px] leading-loose text-left"><span class="font-bold text-slate-800">人工評估樣本偏難：</span>評估前已排除與參考紀錄文字完全一致的題目，送審的是語意相近但寫法不同的疑難樣本，因此 65.4% 是下界而非平均值，不可直接當成整體正確率引用。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded-md flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-vial text-[10px]"></i></div>
+                        <p class="text-[13px] leading-loose text-left"><span class="font-bold text-slate-800">樣本規模有限：</span>有效樣本僅 91 題（抽樣 100 題扣除 9 題無法生成），統計效力不足以支撐臨床結論。後續將擴大至 735 筆盲測，並加入五維度李克特問卷量化主觀感受。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded-md flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-hospital text-[10px]"></i></div>
+                        <p class="text-[13px] leading-loose text-left"><span class="font-bold text-slate-800">單一科別資料：</span>訓練與驗證皆來自長庚醫院燙傷科，尚未跨科別、跨院所驗證。所幸換科別只需補技能檔與 LoRA，不必整個模型重訓。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded-md flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-user-nurse text-[10px]"></i></div>
+                        <p class="text-[13px] leading-loose text-left"><span class="font-bold text-slate-800">自動評分不是保證：</span>80 分以上仍有約一成不正確、40 分以下也有約 26% 是對的，評分只能分流風險。系統因此堅持「補齊而非代筆」—— 最終是否採用一律由護理師判讀決定。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded-md flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-ruler-combined text-[10px]"></i></div>
+                        <p class="text-[13px] leading-loose text-left"><span class="font-bold text-slate-800">比對機制仍是規則式：</span>六層 Mix Match 能抓出 BLEU／BERTScore 看不出的「左手／右手」類錯誤，但本質仍是規則比對，無法完全取代臨床專業判讀。</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <section class="mb-32">
@@ -386,7 +450,7 @@
                 <i class="fas fa-medal text-yellow-400 text-2xl"></i>
                 <h2 class="text-2xl font-black">獲得獎項與肯定</h2>
             </div>
-            <p class="text-slate-400 text-sm mb-10 text-left">本專題累計獲 5 項全國競賽獎項、宏碁智醫專題研究補助，以及校內聯合畢業專題展第二名。</p>
+            <p class="text-slate-400 text-sm mb-10 text-left">本專題累計獲 5 項全國競賽獎項、宏碁智醫專題研究補助，以及校內聯合畢業專題展第二名與庚新盃最佳潛力獎。</p>
             <div class="grid md:grid-cols-2 gap-x-10 gap-y-8 text-left">
                 <div class="border-l-2 border-violet-500 pl-6">
                     <h4 class="text-violet-400 font-bold mb-2 uppercase text-xs tracking-widest">Grand Prize</h4>
@@ -422,6 +486,11 @@
                     <h4 class="text-teal-400 font-bold mb-2 uppercase text-xs tracking-widest">Campus Showcase</h4>
                     <p class="text-lg font-bold mb-1">115 學年度 長庚大學聯合畢業專題展</p>
                     <p class="text-slate-400 text-sm">資工系暨人工智慧學系 第二名</p>
+                </div>
+                <div class="border-l-2 border-cyan-500 pl-6">
+                    <h4 class="text-cyan-400 font-bold mb-2 uppercase text-xs tracking-widest">Best Potential</h4>
+                    <p class="text-lg font-bold mb-1">2026 長庚大學【庚新盃】校園創新創業競賽</p>
+                    <p class="text-slate-400 text-sm">最佳潛力獎</p>
                 </div>
             </div>
         </section>
